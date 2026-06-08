@@ -1,0 +1,22 @@
+[project]
+name = "doc-chat-pydantic-ai"
+version = "0.1.0"
+description = "Local semantic-search chatbot over your documents (Ollama + pydantic-ai + FastAPI)"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic-ai>=1.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "chromadb>=1.5.9",
+    "langchain-chroma>=1.1.0",
+    "langchain-openai>=1.2.2",
+    "langchain-unstructured>=1.0.1",
+    "unstructured[docx,md,pdf,pptx]>=0.22.31",
+    "python-dotenv>=1.2.2",
+]
+
+[dependency-groups]
+dev = [
+    "python-docx>=1.2.0",
+    "reportlab>=4.5.1",
+]
