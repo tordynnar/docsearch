@@ -8,7 +8,7 @@ from fastapi import FastAPI, Request  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 from pydantic_ai.ui.vercel_ai import VercelAIAdapter  # noqa: E402
 
-from agent import agent  # noqa: E402
+from agent import ChatDeps, agent  # noqa: E402
 
 app = FastAPI()
 
@@ -27,4 +27,6 @@ async def health() -> dict[str, str]:
 
 @app.post("/chat")
 async def chat(request: Request):
-    return await VercelAIAdapter.dispatch_request(request, agent=agent)
+    return await VercelAIAdapter.dispatch_request(
+        request, agent=agent, deps=ChatDeps()
+    )
